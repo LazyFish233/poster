@@ -1,0 +1,28 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Data & uploads
+data/*.db
+data/uploads/
+server/data/*.db
+server/data/uploads/
+
+# Build outputs
+client/dist/
+server/poster-server
+server/poster-server.exe
+
+# Dependencies
+node_modules/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

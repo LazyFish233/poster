@@ -1,0 +1,26 @@
+services:
+  poster:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: poster
+    ports:
+      - "${PORT:-8080}:8080"
+    env_file:
+      - .env
+    environment:
+      PORT: "8080"
+      GIN_MODE: release
+      REQUIRE_STRONG_JWT: "true"
+      DB_PATH: /app/data/poster.db
+      UPLOAD_DIR: /app/data/uploads
+      FRONTEND_DIST: /app/client/dist
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

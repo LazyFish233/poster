@@ -1,0 +1,17 @@
+# Dependencies & build output (rebuilt in image)
+client/node_modules
+client/dist
+server/data
+
+# Local data & secrets
+data
+.env
+
+# VCS & IDE
+.git
+.gitignore
+**/.DS_Store
+**/*.md
+
+# Agent / plan artifacts
+**/.cursor

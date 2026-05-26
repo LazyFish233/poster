@@ -1,0 +1,291 @@
+@import "tailwindcss";
+
+@theme {
+  --font-comic: 'ZCOOL KuaiLe', cursive;
+  --font-body: 'Noto Sans SC', sans-serif;
+  --color-primary: #2563EB;
+  --color-primary-dark: #1D4ED8;
+  --color-accent-pink: #EC4899;
+  --color-accent-yellow: #F59E0B;
+  --color-accent-green: #10B981;
+  --color-surface: #FFFFFF;
+  --color-bg: #EEF2FF;
+  --color-border: #1E293B;
+  --color-text: #0F172A;
+  --color-text-secondary: #475569;
+  --shadow-comic: 4px 4px 0px #0F172A;
+  --shadow-comic-sm: 2px 2px 0px #0F172A;
+  --shadow-comic-lg: 6px 6px 0px #0F172A;
+  --shadow-comic-pink: 4px 4px 0px #EC4899;
+  --shadow-comic-blue: 4px 4px 0px #2563EB;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #E2E8F0;
+  border: 1px solid #0F172A;
+}
+::-webkit-scrollbar-thumb {
+  background: #2563EB;
+  border-radius: 0;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 1;
+}
+
+/* ===== COMIC SHADOW UTILITIES ===== */
+.comic-shadow {
+  box-shadow: var(--shadow-comic);
+}
+.comic-shadow-sm {
+  box-shadow: var(--shadow-comic-sm);
+}
+.comic-shadow-lg {
+  box-shadow: var(--shadow-comic-lg);
+}
+.comic-shadow-pink {
+  box-shadow: var(--shadow-comic-pink);
+}
+.comic-shadow-blue {
+  box-shadow: var(--shadow-comic-blue);
+}
+
+/* ===== COMIC BORDER ===== */
+.comic-border {
+  border: 2.5px solid #0F172A;
+}
+.comic-border-thin {
+  border: 1.5px solid #0F172A;
+}
+
+/* ===== COMIC BUTTON ===== */
+.comic-btn {
+  border: 2px solid #0F172A;
+  box-shadow: 3px 3px 0px #0F172A;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  font-weight: 700;
+}
+.comic-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0F172A;
+}
+.comic-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0F172A;
+}
+
+.comic-btn-primary {
+  background: #2563EB;
+  color: white;
+  border: 2px solid #0F172A;
+  box-shadow: 3px 3px 0px #0F172A;
+}
+.comic-btn-primary:hover {
+  background: #1D4ED8;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #0F172A;
+}
+.comic-btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #0F172A;
+}
+
+/* ===== COMIC INPUT ===== */
+.comic-input {
+  border: 2px solid #0F172A;
+  border-radius: 6px;
+  background: #FAFAFA;
+  transition: box-shadow 0.1s ease;
+}
+.comic-input:focus {
+  outline: none;
+  box-shadow: 3px 3px 0px #2563EB;
+  border-color: #2563EB;
+}
+
+/* ===== HALFTONE PATTERN ===== */
+.halftone-bg {
+  background-image: radial-gradient(circle, #0F172A 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  opacity: 0.07;
+}
+.halftone-bg-light {
+  background-image: radial-gradient(circle, #2563EB 1px, transparent 1px);
+  background-size: 12px 12px;
+  opacity: 0.05;
+}
+
+/* ===== SPEED LINES (decorative) ===== */
+.speed-lines {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(37, 99, 235, 0.04) 8px,
+    rgba(37, 99, 235, 0.04) 9px
+  );
+}
+
+/* ===== COMIC CARD ===== */
+.comic-card {
+  border: 2.5px solid #0F172A;
+  box-shadow: 5px 5px 0px #0F172A;
+  background: white;
+  border-radius: 12px;
+}
+.comic-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0px #0F172A;
+}
+
+/* ===== COMIC PANEL (editor side panels) ===== */
+.comic-panel {
+  border-right: 2px solid #E2E8F0;
+  background: #FAFBFF;
+}
+.comic-panel-right {
+  border-left: 2px solid #E2E8F0;
+  background: #FAFBFF;
+}
+
+/* ===== COMIC TAG ===== */
+.comic-tag {
+  border: 1.5px solid currentColor;
+  font-weight: 700;
+  font-family: var(--font-comic);
+  letter-spacing: 0.02em;
+}
+
+/* ===== STAR BURST (decorative element) ===== */
+.star-burst {
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes bounce-in {
+  0%   { transform: scale(0.85) rotate(-2deg); opacity: 0; }
+  60%  { transform: scale(1.04) rotate(1deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+@keyframes pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.08) rotate(-1deg); }
+  70%  { transform: scale(0.97); }
+  100% { transform: scale(1); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50%       { transform: rotate(2deg); }
+}
+
+@keyframes float-up {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-6px); }
+  100% { transform: translateY(0px); }
+}
+
+@keyframes slide-in-left {
+  from { transform: translateX(-20px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-4px) rotate(-1deg); }
+  75%       { transform: translateX(4px) rotate(1deg); }
+}
+
+.animate-bounce-in    { animation: bounce-in 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.animate-pop          { animation: pop 0.2s ease-out; }
+.animate-wiggle       { animation: wiggle 0.4s ease-in-out; }
+.animate-float        { animation: float-up 3s ease-in-out infinite; }
+.animate-slide-in     { animation: slide-in-left 0.2s ease-out; }
+.animate-shake        { animation: shake 0.3s ease-in-out; }
+
+/* ===== COMIC SECTION TITLE ===== */
+.comic-section-title {
+  font-family: var(--font-comic);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #0F172A;
+  padding: 2px 8px;
+  background: #FEF3C7;
+  border: 1.5px solid #0F172A;
+  box-shadow: 2px 2px 0px #0F172A;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+
+/* ===== COMIC TOGGLE ===== */
+.comic-toggle {
+  position: relative;
+  width: 44px;
+  height: 22px;
+  border: 2px solid #0F172A;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.comic-toggle::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 1px;
+  width: 16px;
+  height: 16px;
+  background: white;
+  border: 1.5px solid #0F172A;
+  border-radius: 50%;
+  transition: transform 0.2s;
+  box-shadow: 1px 1px 0 #0F172A;
+}
+.comic-toggle.active {
+  background: #2563EB;
+}
+.comic-toggle.active::after {
+  transform: translateX(22px);
+}
+
+/* ===== COMIC SLIDER ===== */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 6px;
+  background: #E2E8F0;
+  border: 1.5px solid #0F172A;
+  border-radius: 0;
+  outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  background: #2563EB;
+  border: 2px solid #0F172A;
+  border-radius: 0;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0F172A;
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
